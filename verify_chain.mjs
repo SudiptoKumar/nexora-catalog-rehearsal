@@ -26,6 +26,12 @@ const rehearsalSlots = [
   CATALOG_PUBLIC_KEY_SLOTS[0],
   { slot: 2, keyId: "nexora-catalog-rehearsal-1", publicKeyBase64: pub },
 ];
+// Production table constructed explicitly: in CI the app checkout
+// already carries the overlay, so its imported slot 2 is populated.
+const productionSlots = [
+  CATALOG_PUBLIC_KEY_SLOTS[0],
+  { slot: 2, keyId: null, publicKeyBase64: null },
+];
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 let failures = 0;
 const check = (name, cond, extra = "") => {
@@ -50,7 +56,7 @@ for (const [dir, seq, type] of [["seq4", 4, "ordinary"], ["seq100", 100, "remova
         }), JSON.stringify(ok.breakingChanges));
     }
   }
-  const prod = await verifySignedCatalogManifest(manifest, sig, CATALOG_PUBLIC_KEY_SLOTS);
+  const prod = await verifySignedCatalogManifest(manifest, sig, productionSlots);
   check(`${dir} REJECTED by production slots alone`, prod.ok === false, prod.ok ? "" : prod.error);
 
   const snap = await validateCatalogSnapshot({
