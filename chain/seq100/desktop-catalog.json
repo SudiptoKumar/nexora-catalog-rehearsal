@@ -1,0 +1,1025 @@
+{
+  "catalogReleaseId": "2026.12.18.2",
+  "collectedAt": "2026-11-25",
+  "compatibilityNote": "These are compatibility UA templates, not a claim that every latest browser build can be installed on every historical OS release. The generator records the selected OS release separately from the privacy-reduced UA platform token.",
+  "dataVersion": "2026.11.28.2",
+  "platforms": {
+    "macos": {
+      "browsers": {
+        "chrome": {
+          "label": "Chrome",
+          "versions": [
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "ua-major-equals-engine-major",
+                "family": "chromium",
+                "majors": [
+                  158
+                ]
+              },
+              "engineVersion": "158.0.0.0",
+              "note": "Chrome UA reduction emits major.0.0.0; this entry records the stable release train/build where sourced.",
+              "releaseDate": "2026-11-23",
+              "releaseVersion": "158.0.8127.88/.89",
+              "uaVersion": "158.0.0.0"
+            },
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "ua-major-equals-engine-major",
+                "family": "chromium",
+                "majors": [
+                  157
+                ]
+              },
+              "engineVersion": "157.0.0.0",
+              "note": "Chrome UA reduction emits major.0.0.0; this entry records the stable release train/build where sourced.",
+              "releaseDate": "2026-11-11",
+              "releaseVersion": "157.0.8103.78/.79",
+              "uaVersion": "157.0.0.0"
+            },
+            {
+              "channel": "Extended Stable",
+              "engineCompatibility": {
+                "basis": "ua-major-equals-engine-major",
+                "family": "chromium",
+                "majors": [
+                  156
+                ]
+              },
+              "engineVersion": "156.0.0.0",
+              "note": "Chrome UA reduction emits major.0.0.0; this entry records the stable release train/build where sourced.",
+              "releaseDate": null,
+              "releaseVersion": "156.0.8078.114",
+              "uaVersion": "156.0.0.0"
+            },
+            {
+              "channel": "Stable release train",
+              "engineCompatibility": {
+                "basis": "ua-major-equals-engine-major",
+                "family": "chromium",
+                "majors": [
+                  155
+                ]
+              },
+              "engineVersion": "155.0.0.0",
+              "note": "Chrome UA reduction emits major.0.0.0; this entry records the stable release train/build where sourced.",
+              "releaseDate": null,
+              "releaseVersion": "155",
+              "uaVersion": "155.0.0.0"
+            },
+            {
+              "channel": "Stable release train",
+              "engineCompatibility": {
+                "basis": "ua-major-equals-engine-major",
+                "family": "chromium",
+                "majors": [
+                  154
+                ]
+              },
+              "engineVersion": "154.0.0.0",
+              "note": "Chrome UA reduction emits major.0.0.0; this entry records the stable release train/build where sourced.",
+              "releaseDate": null,
+              "releaseVersion": "154",
+              "uaVersion": "154.0.0.0"
+            }
+          ]
+        },
+        "edge": {
+          "label": "Microsoft Edge",
+          "versions": [
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  158
+                ]
+              },
+              "engineVersion": "158.0.0.0",
+              "note": "Stable-channel release build; reduced UA token remains major.0.0.0.",
+              "releaseDate": "2026-11-19",
+              "releaseVersion": "158.0.4370.33",
+              "uaVersion": "158.0.0.0"
+            },
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  157
+                ]
+              },
+              "engineVersion": "157.0.0.0",
+              "note": "Stable-channel release build; reduced UA token remains major.0.0.0.",
+              "releaseDate": "2026-11-13",
+              "releaseVersion": "157.0.4341.60",
+              "uaVersion": "157.0.0.0"
+            },
+            {
+              "channel": "Extended Stable",
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  156
+                ]
+              },
+              "engineVersion": "156.0.0.0",
+              "note": "Latest managed Extended Stable servicing build; reduced UA token remains major.0.0.0.",
+              "releaseDate": "2026-11-12",
+              "releaseVersion": "156.0.4314.84",
+              "uaVersion": "156.0.0.0"
+            },
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  155
+                ]
+              },
+              "engineVersion": "155.0.0.0",
+              "note": "Stable-channel release build; reduced UA token remains major.0.0.0.",
+              "releaseDate": "2026-10-08",
+              "releaseVersion": "155.0.4283.45",
+              "uaVersion": "155.0.0.0"
+            },
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  154
+                ]
+              },
+              "engineVersion": "154.0.0.0",
+              "note": "Stable-channel release build; reduced UA token remains major.0.0.0.",
+              "releaseDate": "2026-09-24",
+              "releaseVersion": "154.0.4258.37",
+              "uaVersion": "154.0.0.0"
+            }
+          ]
+        },
+        "firefox": {
+          "label": "Firefox",
+          "versions": [
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "gecko",
+                "majors": [
+                  161
+                ]
+              },
+              "engineVersion": "161.0",
+              "note": null,
+              "releaseDate": "2026-11-24",
+              "releaseVersion": "161.0",
+              "uaVersion": "161.0"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "gecko",
+                "majors": [
+                  160
+                ]
+              },
+              "engineVersion": "160.0.1",
+              "note": null,
+              "releaseDate": "2026-11-17",
+              "releaseVersion": "160.0.1",
+              "uaVersion": "160.0.1"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "gecko",
+                "majors": [
+                  159
+                ]
+              },
+              "engineVersion": "159.0.1",
+              "note": null,
+              "releaseDate": "2026-11-03",
+              "releaseVersion": "159.0.1",
+              "uaVersion": "159.0.1"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "gecko",
+                "majors": [
+                  158
+                ]
+              },
+              "engineVersion": "158.0.1",
+              "note": null,
+              "releaseDate": "2026-10-20",
+              "releaseVersion": "158.0.1",
+              "uaVersion": "158.0.1"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "gecko",
+                "majors": [
+                  157
+                ]
+              },
+              "engineVersion": "157.0.1",
+              "note": null,
+              "releaseDate": "2026-10-06",
+              "releaseVersion": "157.0.1",
+              "uaVersion": "157.0.1"
+            }
+          ]
+        },
+        "opera": {
+          "label": "Opera",
+          "versions": [
+            {
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  157
+                ]
+              },
+              "engineVersion": "157.0.0.0",
+              "note": "OPR token uses major-only UA value; Chromium engine token maps to 157.",
+              "releaseDate": "2026-11-18",
+              "releaseVersion": "140.0.6074.36",
+              "uaVersion": "140.0.0.0"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  155
+                ]
+              },
+              "engineVersion": "155.0.0.0",
+              "note": "OPR token uses major-only UA value; Chromium engine token maps to 155.",
+              "releaseDate": "2026-11-04",
+              "releaseVersion": "139.0.6053.38",
+              "uaVersion": "139.0.0.0"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  154
+                ]
+              },
+              "engineVersion": "154.0.0.0",
+              "note": "Opera 138 Stable; full desktop build not asserted here. UA token is OPR/138.0.0.0; Chromium engine token is 154.0.0.0.",
+              "releaseDate": "2026-10-20",
+              "releaseVersion": "138",
+              "uaVersion": "138.0.0.0"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  153
+                ]
+              },
+              "engineVersion": "153.0.0.0",
+              "note": "OPR token uses major-only UA value; Chromium engine token maps to 153.",
+              "releaseDate": "2026-10-14",
+              "releaseVersion": "137.0.6036.63",
+              "uaVersion": "137.0.0.0"
+            }
+          ]
+        },
+        "safari": {
+          "label": "Safari",
+          "versions": [
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "webkit",
+                "majors": [
+                  27
+                ]
+              },
+              "engineVersion": "27.2",
+              "note": null,
+              "releaseDate": "2026-10-26",
+              "releaseVersion": "27.2",
+              "uaVersion": "27.2"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "webkit",
+                "majors": [
+                  27
+                ]
+              },
+              "engineVersion": "27.1",
+              "note": null,
+              "releaseDate": "2026-10-23",
+              "releaseVersion": "27.1",
+              "uaVersion": "27.1"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "webkit",
+                "majors": [
+                  27
+                ]
+              },
+              "engineVersion": "27.0",
+              "note": null,
+              "releaseDate": "2026-09-14",
+              "releaseVersion": "27.0",
+              "uaVersion": "27.0"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "webkit",
+                "majors": [
+                  26
+                ]
+              },
+              "engineVersion": "26.6",
+              "note": null,
+              "releaseDate": "2026-07-27",
+              "releaseVersion": "26.6",
+              "uaVersion": "26.6"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "webkit",
+                "majors": [
+                  26
+                ]
+              },
+              "engineVersion": "26.5",
+              "note": null,
+              "releaseDate": "2026-05-11",
+              "releaseVersion": "26.5",
+              "uaVersion": "26.5"
+            }
+          ]
+        }
+      },
+      "label": "macOS",
+      "osVersions": [
+        {
+          "id": "macos-27",
+          "latestVersion": "27.2.1",
+          "name": "macOS 27 Golden Gate",
+          "releaseDate": "2026-09-14",
+          "version": "27"
+        },
+        {
+          "id": "macos-26",
+          "latestVersion": "26.7.3",
+          "name": "macOS 26 Tahoe",
+          "releaseDate": "2025-09-15",
+          "version": "26"
+        },
+        {
+          "id": "macos-15",
+          "latestVersion": "15.8.3",
+          "name": "macOS 15 Sequoia",
+          "releaseDate": "2024-09-16",
+          "version": "15"
+        },
+        {
+          "id": "macos-14",
+          "latestVersion": "14.8.9",
+          "name": "macOS 14 Sonoma",
+          "releaseDate": "2023-09-26",
+          "version": "14"
+        },
+        {
+          "id": "macos-13",
+          "latestVersion": "13.7.8",
+          "name": "macOS 13 Ventura",
+          "releaseDate": "2022-10-24",
+          "version": "13"
+        },
+        {
+          "id": "macos-12",
+          "latestVersion": "12.7.6",
+          "name": "macOS 12 Monterey",
+          "releaseDate": "2021-10-25",
+          "version": "12"
+        },
+        {
+          "id": "macos-11",
+          "latestVersion": "11.7.11",
+          "name": "macOS 11 Big Sur",
+          "releaseDate": "2020-11-12",
+          "version": "11"
+        },
+        {
+          "id": "macos-10.15",
+          "latestVersion": "10.15.8",
+          "name": "macOS 10.15 Catalina",
+          "releaseDate": "2019-10-07",
+          "version": "10.15"
+        },
+        {
+          "id": "macos-10.14",
+          "latestVersion": "10.14.6",
+          "name": "macOS 10.14 Mojave",
+          "releaseDate": "2018-09-24",
+          "version": "10.14"
+        },
+        {
+          "id": "macos-10.13",
+          "latestVersion": "10.13.6",
+          "name": "macOS 10.13 High Sierra",
+          "releaseDate": "2017-09-25",
+          "version": "10.13"
+        }
+      ]
+    },
+    "windows": {
+      "browsers": {
+        "chrome": {
+          "label": "Chrome",
+          "versions": [
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "ua-major-equals-engine-major",
+                "family": "chromium",
+                "majors": [
+                  158
+                ]
+              },
+              "engineVersion": "158.0.0.0",
+              "note": "Chrome UA reduction emits major.0.0.0; this entry records the stable release train/build where sourced.",
+              "releaseDate": "2026-11-23",
+              "releaseVersion": "158.0.8127.88/.89",
+              "uaVersion": "158.0.0.0"
+            },
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "ua-major-equals-engine-major",
+                "family": "chromium",
+                "majors": [
+                  157
+                ]
+              },
+              "engineVersion": "157.0.0.0",
+              "note": "Chrome UA reduction emits major.0.0.0; this entry records the stable release train/build where sourced.",
+              "releaseDate": "2026-11-11",
+              "releaseVersion": "157.0.8103.78/.79",
+              "uaVersion": "157.0.0.0"
+            },
+            {
+              "channel": "Extended Stable",
+              "engineCompatibility": {
+                "basis": "ua-major-equals-engine-major",
+                "family": "chromium",
+                "majors": [
+                  156
+                ]
+              },
+              "engineVersion": "156.0.0.0",
+              "note": "Chrome UA reduction emits major.0.0.0; this entry records the stable release train/build where sourced.",
+              "releaseDate": null,
+              "releaseVersion": "156.0.8078.114",
+              "uaVersion": "156.0.0.0"
+            },
+            {
+              "channel": "Stable release train",
+              "engineCompatibility": {
+                "basis": "ua-major-equals-engine-major",
+                "family": "chromium",
+                "majors": [
+                  155
+                ]
+              },
+              "engineVersion": "155.0.0.0",
+              "note": "Chrome UA reduction emits major.0.0.0; this entry records the stable release train/build where sourced.",
+              "releaseDate": null,
+              "releaseVersion": "155",
+              "uaVersion": "155.0.0.0"
+            },
+            {
+              "channel": "Stable release train",
+              "engineCompatibility": {
+                "basis": "ua-major-equals-engine-major",
+                "family": "chromium",
+                "majors": [
+                  154
+                ]
+              },
+              "engineVersion": "154.0.0.0",
+              "note": "Chrome UA reduction emits major.0.0.0; this entry records the stable release train/build where sourced.",
+              "releaseDate": null,
+              "releaseVersion": "154",
+              "uaVersion": "154.0.0.0"
+            }
+          ]
+        },
+        "edge": {
+          "label": "Microsoft Edge",
+          "versions": [
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  158
+                ]
+              },
+              "engineVersion": "158.0.0.0",
+              "note": "Stable-channel release build; reduced UA token remains major.0.0.0.",
+              "releaseDate": "2026-11-19",
+              "releaseVersion": "158.0.4370.33",
+              "uaVersion": "158.0.0.0"
+            },
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  157
+                ]
+              },
+              "engineVersion": "157.0.0.0",
+              "note": "Stable-channel release build; reduced UA token remains major.0.0.0.",
+              "releaseDate": "2026-11-13",
+              "releaseVersion": "157.0.4341.60",
+              "uaVersion": "157.0.0.0"
+            },
+            {
+              "channel": "Extended Stable",
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  156
+                ]
+              },
+              "engineVersion": "156.0.0.0",
+              "note": "Latest managed Extended Stable servicing build; reduced UA token remains major.0.0.0.",
+              "releaseDate": "2026-11-12",
+              "releaseVersion": "156.0.4314.84",
+              "uaVersion": "156.0.0.0"
+            },
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  155
+                ]
+              },
+              "engineVersion": "155.0.0.0",
+              "note": "Stable-channel release build; reduced UA token remains major.0.0.0.",
+              "releaseDate": "2026-10-08",
+              "releaseVersion": "155.0.4283.45",
+              "uaVersion": "155.0.0.0"
+            },
+            {
+              "channel": "Stable",
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  154
+                ]
+              },
+              "engineVersion": "154.0.0.0",
+              "note": "Stable-channel release build; reduced UA token remains major.0.0.0.",
+              "releaseDate": "2026-09-24",
+              "releaseVersion": "154.0.4258.37",
+              "uaVersion": "154.0.0.0"
+            }
+          ]
+        },
+        "firefox": {
+          "label": "Firefox",
+          "versions": [
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "gecko",
+                "majors": [
+                  161
+                ]
+              },
+              "engineVersion": "161.0",
+              "note": null,
+              "releaseDate": "2026-11-24",
+              "releaseVersion": "161.0",
+              "uaVersion": "161.0"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "gecko",
+                "majors": [
+                  160
+                ]
+              },
+              "engineVersion": "160.0.1",
+              "note": null,
+              "releaseDate": "2026-11-17",
+              "releaseVersion": "160.0.1",
+              "uaVersion": "160.0.1"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "gecko",
+                "majors": [
+                  159
+                ]
+              },
+              "engineVersion": "159.0.1",
+              "note": null,
+              "releaseDate": "2026-11-03",
+              "releaseVersion": "159.0.1",
+              "uaVersion": "159.0.1"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "gecko",
+                "majors": [
+                  158
+                ]
+              },
+              "engineVersion": "158.0.1",
+              "note": null,
+              "releaseDate": "2026-10-20",
+              "releaseVersion": "158.0.1",
+              "uaVersion": "158.0.1"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "browser-is-engine",
+                "family": "gecko",
+                "majors": [
+                  157
+                ]
+              },
+              "engineVersion": "157.0.1",
+              "note": null,
+              "releaseDate": "2026-10-06",
+              "releaseVersion": "157.0.1",
+              "uaVersion": "157.0.1"
+            }
+          ]
+        },
+        "opera": {
+          "label": "Opera",
+          "versions": [
+            {
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  157
+                ]
+              },
+              "engineVersion": "157.0.0.0",
+              "note": "OPR token uses major-only UA value; Chromium engine token maps to 157.",
+              "releaseDate": "2026-11-18",
+              "releaseVersion": "140.0.6074.36",
+              "uaVersion": "140.0.0.0"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  155
+                ]
+              },
+              "engineVersion": "155.0.0.0",
+              "note": "OPR token uses major-only UA value; Chromium engine token maps to 155.",
+              "releaseDate": "2026-11-04",
+              "releaseVersion": "139.0.6053.38",
+              "uaVersion": "139.0.0.0"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  154
+                ]
+              },
+              "engineVersion": "154.0.0.0",
+              "note": "Opera 138 Stable; full desktop build not asserted here. UA token is OPR/138.0.0.0; Chromium engine token is 154.0.0.0.",
+              "releaseDate": "2026-10-20",
+              "releaseVersion": "138",
+              "uaVersion": "138.0.0.0"
+            },
+            {
+              "engineCompatibility": {
+                "basis": "catalog-engine-mapping",
+                "family": "chromium",
+                "majors": [
+                  153
+                ]
+              },
+              "engineVersion": "153.0.0.0",
+              "note": "OPR token uses major-only UA value; Chromium engine token maps to 153.",
+              "releaseDate": "2026-10-14",
+              "releaseVersion": "137.0.6036.63",
+              "uaVersion": "137.0.0.0"
+            }
+          ]
+        }
+      },
+      "label": "Windows",
+      "osVersions": [
+        {
+          "baseBuild": "26300",
+          "family": "Windows 11",
+          "id": "win11-26h2",
+          "latestBuild": "26300.10075",
+          "latestBuildChannel": "2026-11 D optional preview",
+          "latestSecurityBuild": "26300.9974",
+          "name": "Windows 11 26H2",
+          "notes": "General Availability Channel.",
+          "releaseDate": "2026-09-29",
+          "support": "Current release",
+          "version": "26H2"
+        },
+        {
+          "baseBuild": "28000",
+          "family": "Windows 11",
+          "id": "win11-26h1",
+          "latestBuild": "28000.3620",
+          "latestBuildChannel": "2026-11 D optional preview",
+          "latestSecurityBuild": "28000.3501",
+          "name": "Windows 11 26H1",
+          "notes": "Special release; not offered as an in-place update from 24H2 or 25H2 on existing devices.",
+          "releaseDate": "2026-02-10",
+          "support": "Current release",
+          "version": "26H1"
+        },
+        {
+          "baseBuild": "26200",
+          "family": "Windows 11",
+          "id": "win11-25h2",
+          "latestBuild": "26200.10075",
+          "latestBuildChannel": "2026-11 D optional preview",
+          "latestSecurityBuild": "26200.9974",
+          "name": "Windows 11 25H2",
+          "notes": "General Availability Channel.",
+          "releaseDate": "2025-09-30",
+          "support": "Supported",
+          "version": "25H2"
+        },
+        {
+          "baseBuild": "26100",
+          "family": "Windows 11",
+          "id": "win11-24h2",
+          "latestBuild": "26100.9974",
+          "latestBuildChannel": "2026-11 B security",
+          "latestSecurityBuild": "26100.9974",
+          "name": "Windows 11 24H2",
+          "notes": "General Availability Channel.",
+          "releaseDate": "2024-10-01",
+          "support": "Home/Pro end of updates 2026-10-13; Enterprise/Education later",
+          "version": "24H2"
+        },
+        {
+          "baseBuild": "22631",
+          "family": "Windows 11",
+          "id": "win11-23h2",
+          "latestBuild": "22631.7711",
+          "latestBuildChannel": "2026-11 B security",
+          "latestSecurityBuild": "22631.7711",
+          "name": "Windows 11 23H2",
+          "notes": "Included as the fifth latest Windows 11 release train; lifecycle status depends on edition.",
+          "releaseDate": "2023-10-31",
+          "support": "End of updates 2026-11-10",
+          "version": "23H2"
+        },
+        {
+          "baseBuild": "19045",
+          "family": "Windows 10",
+          "id": "win10-22h2",
+          "latestBuild": "19045.7850",
+          "latestBuildChannel": "2026-11 OOB security",
+          "latestSecurityBuild": "19045.7850",
+          "name": "Windows 10 22H2",
+          "notes": "Final Windows 10 Home/Pro feature release; ESU and LTSC lifecycle conditions vary.",
+          "releaseDate": "2022-10-18",
+          "support": "Home/Pro end of support 2025-10-14",
+          "version": "22H2"
+        },
+        {
+          "baseBuild": "19044",
+          "family": "Windows 10",
+          "id": "win10-21h2",
+          "latestBuild": "19044.7850",
+          "latestBuildChannel": "2026-11 OOB security (LTSC)",
+          "latestSecurityBuild": "19044.7850",
+          "name": "Windows 10 21H2",
+          "notes": "21H2 remains in the Enterprise LTSC branch; do not confuse its lifecycle with Home/Pro.",
+          "releaseDate": "2021-11-16",
+          "support": "LTSC 2021 lifecycle",
+          "version": "21H2"
+        },
+        {
+          "baseBuild": "19043",
+          "family": "Windows 10",
+          "id": "win10-21h1",
+          "latestBuild": "19043.2364",
+          "latestBuildChannel": "Final servicing build",
+          "latestSecurityBuild": "19043.2364",
+          "name": "Windows 10 21H1",
+          "notes": "Historical release; included to satisfy the requested last three Windows 10 feature releases.",
+          "releaseDate": "2021-05-18",
+          "support": "End of updates",
+          "version": "21H1"
+        }
+      ]
+    }
+  },
+  "purpose": "Desktop OS release selectors and last five stable browser release trains for the NEXORA User-Agent generator.",
+  "schemaVersion": 1,
+  "scope": {
+    "browsers": "Chrome, Firefox, Microsoft Edge and Opera on Windows and macOS; Safari on macOS only.",
+    "macos": "Latest ten macOS major releases.",
+    "windows": "Latest five Windows 11 release trains plus latest three Windows 10 feature releases."
+  },
+  "sources": [
+    {
+      "id": "microsoft-windows11-release-info",
+      "scope": "Windows 11 release trains, current base builds, latest servicing builds and lifecycle.",
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
+    },
+    {
+      "id": "microsoft-windows10-release-info",
+      "scope": "Windows 10 22H2, 21H2 and 21H1 release/build history and latest 2026 servicing builds.",
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/release-information"
+    },
+    {
+      "id": "apple-macos-latest-versions",
+      "scope": "Apple's latest-version table and macOS release names.",
+      "url": "https://support.apple.com/en-us/109033"
+    },
+    {
+      "id": "apple-macos-security-releases",
+      "scope": "Current macOS 27.2.1, 26.7.3 and 15.8.3 patch releases as of 2026-11-09.",
+      "url": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "id": "google-chrome-desktop-releases",
+      "scope": "Chrome desktop stable milestones; the generated UA uses the reduced major.0.0.0 token.",
+      "url": "https://chromereleases.googleblog.com/"
+    },
+    {
+      "id": "mozilla-firefox-release-notes",
+      "scope": "Firefox stable desktop releases and latest patch versions.",
+      "url": "https://www.firefox.com/en-US/releases/"
+    },
+    {
+      "id": "microsoft-edge-release-schedule",
+      "scope": "Edge desktop stable release trains and build numbers.",
+      "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-release-schedule"
+    },
+    {
+      "id": "opera-desktop-stable-blog",
+      "scope": "Opera stable releases and corresponding Chromium engine versions.",
+      "url": "https://blogs.opera.com/desktop/"
+    },
+    {
+      "id": "apple-safari-release-notes",
+      "scope": "Safari stable release history.",
+      "url": "https://developer.apple.com/documentation/safari-release-notes/"
+    },
+    {
+      "id": "chromium-user-agent-reduction",
+      "scope": "Frozen Windows/macOS platform tokens and reduced Chromium browser version tokens.",
+      "url": "https://www.chromium.org/updates/ua-reduction/"
+    },
+    {
+      "id": "mdn-user-agent-reduction",
+      "scope": "Cross-browser explanation of reduced UA platform and minor-version tokens.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/User-agent_reduction"
+    },
+    {
+      "id": "mdn-firefox-user-agent",
+      "scope": "Firefox desktop UA formats and macOS 10.15 cap.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/User-Agent/Firefox"
+    },
+    {
+      "id": "microsoft-windows11-november-2026-update",
+      "scope": "November 19, 2026 preview servicing builds 26300.10075 and 26200.10075.",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132057-windows-11-25h2-26h2-update"
+    },
+    {
+      "id": "microsoft-windows10-november-2026-update",
+      "scope": "November 13, 2026 out-of-band builds 19045.7850 and 19044.7850.",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-10/2026/11/kb5136493-windows-10-21h2-22h2-update"
+    },
+    {
+      "id": "google-chrome-desktop-stable-158",
+      "scope": "Chrome desktop Stable 158.0.8127.88/.89 on Windows and macOS, November 23, 2026.",
+      "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html"
+    },
+    {
+      "id": "google-chrome-desktop-stable-157",
+      "scope": "Chrome desktop Stable 157.0.8103.78/.79 for Windows and macOS, November 11, 2026.",
+      "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01744469280.html"
+    },
+    {
+      "id": "microsoft-edge-stable-release-notes",
+      "scope": "Edge Stable and Extended Stable servicing builds for versions 158 through 154.",
+      "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel"
+    },
+    {
+      "id": "opera-140-stable",
+      "scope": "Opera 140 Stable and Chromium 157.0.8103.39.",
+      "url": "https://blogs.opera.com/desktop/2026/11/opera-140-stable/"
+    },
+    {
+      "id": "opera-139-stable",
+      "scope": "Opera 139 Stable and Chromium 155.0.8059.85.",
+      "url": "https://blogs.opera.com/desktop/2026/10/opera-139-stable/"
+    },
+    {
+      "id": "opera-138-stable",
+      "scope": "Opera 138 Stable and Chromium 154.0.8037.99.",
+      "url": "https://blogs.opera.com/desktop/2026/10/opera-138-stable/"
+    },
+    {
+      "id": "opera-137-stable",
+      "scope": "Opera 137 Stable and Chromium 153.0.8010.55.",
+      "url": "https://blogs.opera.com/desktop/2026/10/opera-137-stable/"
+    },
+    {
+      "id": "opera-136-stable",
+      "scope": "Opera 136 Stable and Chromium 152.0.7977.120.",
+      "url": "https://blogs.opera.com/desktop/2026/09/opera-136-stable/"
+    },
+    {
+      "id": "mozilla-firefox-release-index",
+      "scope": "Latest five stable desktop release versions and patch release notes.",
+      "url": "https://www.firefox.com/en-US/releases/"
+    },
+    {
+      "id": "apple-safari-security-releases",
+      "scope": "Safari 27.2 and Safari 27/26 branch release availability.",
+      "url": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "id": "google-chrome-desktop-extended-stable-156",
+      "scope": "Chrome desktop Extended Stable 156.0.8078.114 for Windows and macOS, November 23, 2026.",
+      "url": "https://chromereleases.googleblog.com/2026/11/extended-stable-update-for-desktop_01590513949.html"
+    },
+    {
+      "id": "google-chrome-desktop-early-stable-159",
+      "scope": "Chrome 159 was Early Stable for a small percentage of users on November 24, 2026; excluded from the current stable default.",
+      "url": "https://chromereleases.googleblog.com/2026/11/"
+    },
+    {
+      "id": "microsoft-windows11-26h1-security-update",
+      "scope": "November 10, 2026 Windows 11 26H1 security build 28000.3501.",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132059-windows-11-26h1-security-update"
+    },
+    {
+      "id": "microsoft-windows11-26h1-preview-update",
+      "scope": "November 19, 2026 Windows 11 26H1 optional preview build 28000.3620.",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132265-windows-11-26h1-update"
+    }
+  ],
+  "userAgentBehavior": {
+    "macos": {
+      "chromiumSafariToken": "Macintosh; Intel Mac OS X 10_15_7",
+      "firefoxToken": "Macintosh; Intel Mac OS X 10.15",
+      "note": "Modern Chrome-family and Safari desktop UAs freeze the Mac platform token at 10_15_7; Firefox caps it at 10.15. The selected macOS release is retained in output metadata only.",
+      "safariToken": "Macintosh; Intel Mac OS X 10_15_7"
+    },
+    "reducedBrowserTokens": "Chromium-based desktop browser tokens use major.0.0.0; the full browser release is retained in metadata where available.",
+    "windows": {
+      "note": "Modern reduced desktop UAs use the same Windows NT 10.0 token for Windows 10 and Windows 11. The selected Windows release/build is retained in output metadata only.",
+      "platformToken": "Windows NT 10.0; Win64; x64"
+    }
+  }
+}

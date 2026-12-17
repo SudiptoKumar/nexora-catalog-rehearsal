@@ -1,0 +1,19 @@
+{
+  "catalogReleaseId": "2026.12.18.2",
+  "history": [
+    {
+      "catalogReleaseId": "2026.12.18.1",
+      "releaseSequence": 4,
+      "releaseTag": "catalog-2026.12.18.1"
+    }
+  ],
+  "manifest": {
+    "file": "catalog-manifest.json",
+    "sha256": "5c3175e6f4245b3156e5f34f8898472446a3122312a389de823e951454f205e6",
+    "sizeBytes": 1126
+  },
+  "publishedAt": "2026-12-18T00:00:00Z",
+  "releaseSequence": 100,
+  "releaseTag": "catalog-2026.12.18.2",
+  "schemaVersion": 1
+}

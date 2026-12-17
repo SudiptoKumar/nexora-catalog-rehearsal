@@ -1,0 +1,31 @@
+{
+  "breakingChanges": {
+    "removedBrowserVersions": [
+      "opera-136"
+    ],
+    "removedDevices": [
+      "redmi-14c"
+    ],
+    "removedTemplates": [
+      "messenger-android-appua-kt-v1"
+    ]
+  },
+  "diff": {
+    "addedDevices": [],
+    "addedTemplates": [],
+    "removedBrowserVersions": [
+      "opera-136"
+    ],
+    "removedDevices": [
+      "redmi-14c"
+    ],
+    "removedTemplates": [
+      "messenger-android-appua-kt-v1"
+    ]
+  },
+  "predecessorReleaseId": "2026.12.18.1",
+  "predecessorSequence": 4,
+  "releaseId": "2026.12.18.2",
+  "releaseSequence": 100,
+  "releaseType": "removal-bearing"
+}

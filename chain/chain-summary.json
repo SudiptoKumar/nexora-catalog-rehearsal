@@ -1,0 +1,80 @@
+{
+  "keyId": "nexora-catalog-rehearsal-1",
+  "pointers": {
+    "pointer-seq100-direct.json": {
+      "sha256": "daea414927be8f94127fbab32e52145ae634457eb8e04a5d8c2e28596fb3d0de",
+      "sizeBytes": 349
+    },
+    "pointer-seq100.json": {
+      "sha256": "a0fe27054b789a00d24680f683f34d1157504b23c59c5dd179d9f0ad1ffa3ea9",
+      "sizeBytes": 477
+    },
+    "pointer-seq4.json": {
+      "sha256": "4eb73634179279d8c63dfd6a0a9b84737cd630a94ea884c796e1c8a3c48fea7e",
+      "sizeBytes": 346
+    }
+  },
+  "seq100": {
+    "assets": {
+      "catalog-manifest.json": {
+        "sha256": "5c3175e6f4245b3156e5f34f8898472446a3122312a389de823e951454f205e6",
+        "sizeBytes": 1126
+      },
+      "catalog-manifest.sig": {
+        "sha256": "491413ab65412a6782fc47292a7f2c095ed8ef6bfcdc0bbce2da2aba1c5dbe90",
+        "sizeBytes": 164
+      },
+      "desktop-catalog.json": {
+        "sha256": "b5e833052e7fe11040f52e36163f895aefd713dd74109b2dc88236596273bbd3",
+        "sizeBytes": 36949
+      },
+      "devices.json": {
+        "sha256": "abf8244797868a0c850d8fd04918bbea4928bbfaaffe2ba8fc342179ac6d570a",
+        "sizeBytes": 139096
+      },
+      "ua_templates.json": {
+        "sha256": "f32cb9d5b558668b3ff737997d0de372b0e3f23fad86a0356d4176405fafc14d",
+        "sizeBytes": 26169
+      }
+    },
+    "breakingChanges": {
+      "removedBrowserVersions": [
+        "opera-136"
+      ],
+      "removedDevices": [
+        "redmi-14c"
+      ],
+      "removedTemplates": [
+        "messenger-android-appua-kt-v1"
+      ]
+    },
+    "releaseId": "2026.12.18.2",
+    "tag": "catalog-2026.12.18.2"
+  },
+  "seq4": {
+    "assets": {
+      "catalog-manifest.json": {
+        "sha256": "b9ff54339704690b1848880fc7b59df70133a760e6fcca1a83370aa1604b9b1a",
+        "sizeBytes": 974
+      },
+      "catalog-manifest.sig": {
+        "sha256": "d37edb8e83f9de0dd27d3280c96913b2a13f6e117f03d180cdba1835a7bd5092",
+        "sizeBytes": 164
+      },
+      "desktop-catalog.json": {
+        "sha256": "46e4a459e18ad375d7ad7b557c48982846070e26ec3d86198cabb2f1eeef768c",
+        "sizeBytes": 37975
+      },
+      "devices.json": {
+        "sha256": "05deb8ef1c203ad4136a13d8a8579aa09a0c119686db1f9259fbe0dd6e7b0eb8",
+        "sizeBytes": 140758
+      },
+      "ua_templates.json": {
+        "sha256": "431e9e8117da122b65ee993b83d9421fd3c1df49b035e293ce65ec28169f84fb",
+        "sizeBytes": 24956
+      }
+    },
+    "releaseId": "2026.12.18.1",
+    "tag": "catalog-2026.12.18.1"
+  }
+}

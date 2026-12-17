@@ -1,0 +1,108 @@
+# Publish the signed rehearsal catalog chain as this repo's releases
+# and set the discovery pointer branch to the seq4 phase-A pointer.
+# Idempotent: existing releases get their assets replaced (--clobber),
+# the pointer branch/file are created or updated in place.
+# TEST trust only: assets are signed with nexora-catalog-rehearsal-1;
+# production builds do not trust that key.
+name: Publish rehearsal catalog chain
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-chain
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify chain hashes against chain-summary.json
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, sys
+          summary = json.load(open("chain/chain-summary.json"))
+          bad = []
+          for seq in ("seq4", "seq100"):
+              for name, meta in summary[seq]["assets"].items():
+                  data = pathlib.Path(f"chain/{seq}/{name}").read_bytes()
+                  if hashlib.sha256(data).hexdigest() != meta["sha256"] or len(data) != meta["sizeBytes"]:
+                      bad.append(f"{seq}/{name}")
+          if bad:
+              sys.exit(f"hash mismatch: {bad}")
+          print("chain assets match chain-summary.json")
+          PY
+
+      - name: Create or refresh catalog releases
+        run: |
+          set -euo pipefail
+          publish() {
+            local dir="$1" tag="$2" title="$3" notes="$4"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "refreshing assets on $tag"
+              gh release upload "$tag" --clobber \
+                "chain/$dir/catalog-manifest.json" "chain/$dir/catalog-manifest.sig" \
+                "chain/$dir/desktop-catalog.json" "chain/$dir/devices.json" \
+                "chain/$dir/ua_templates.json"
+            else
+              gh release create "$tag" \
+                "chain/$dir/catalog-manifest.json" "chain/$dir/catalog-manifest.sig" \
+                "chain/$dir/desktop-catalog.json" "chain/$dir/devices.json" \
+                "chain/$dir/ua_templates.json" \
+                --target "$GITHUB_SHA" --title "$title" --notes "$notes"
+            fi
+            gh release view "$tag" --json tagName,isPrerelease,isDraft,assets \
+              --jq '{tag:.tagName, prerelease:.isPrerelease, draft:.isDraft, assets:[.assets[]|{name,size,digest}]}'
+          }
+          publish seq4 catalog-2026.12.18.1 \
+            "Catalog 2026.12.18.1 (seq 4, REHEARSAL)" \
+            "Stage 6F.4 rehearsal ordinary catalog release, signed with the TEST key nexora-catalog-rehearsal-1. Not production; production builds do not trust this key."
+          publish seq100 catalog-2026.12.18.2 \
+            "Catalog 2026.12.18.2 (seq 100 removal-bearing, REHEARSAL)" \
+            "Stage 6F.4 rehearsal REMOVAL-BEARING catalog release (removes redmi-14c, messenger-android-appua-kt-v1, opera-136), signed with the TEST key nexora-catalog-rehearsal-1. Not production; production builds do not trust this key."
+
+      - name: Ensure catalog-pointer branch + phase-A pointer (seq4)
+        run: |
+          set -euo pipefail
+          if ! gh api "repos/$GITHUB_REPOSITORY/branches/catalog-pointer" >/dev/null 2>&1; then
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/heads/catalog-pointer -f sha="$GITHUB_SHA"
+            echo "created catalog-pointer branch"
+          fi
+          python3 - <<'PY'
+          import base64, json, os, subprocess
+          repo = os.environ["GITHUB_REPOSITORY"]
+          want = open("chain/pointer-seq4.json", "rb").read()
+          cur = json.loads(subprocess.check_output(
+              ["gh", "api", f"repos/{repo}/contents/catalog-latest.json?ref=catalog-pointer"],
+              text=True)) if subprocess.run(
+              ["gh", "api", f"repos/{repo}/contents/catalog-latest.json?ref=catalog-pointer"],
+              capture_output=True).returncode == 0 else None
+          if cur and base64.b64decode(cur["content"]) == want:
+              print("pointer already seq4 phase-A")
+          else:
+              args = ["gh", "api", "-X", "PUT", f"repos/{repo}/contents/catalog-latest.json",
+                      "-f", "message=pointer: seq4 rehearsal (phase A)",
+                      "-f", "branch=catalog-pointer",
+                      "-f", "content=" + base64.b64encode(want).decode()]
+              if cur:
+                  args += ["-f", "sha=" + cur["sha"]]
+              subprocess.check_call(args, stdout=subprocess.DEVNULL)
+              print("pointer set to seq4 phase-A")
+          PY
+
+      - name: Verify unauthenticated fetch (pointer + latest manifest)
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/catalog-pointer/catalog-latest.json" | tee /tmp/pointer.json
+          python3 -c "import json; p=json.load(open('/tmp/pointer.json')); assert p['releaseSequence']==4, p; print('pointer seq4 OK')"
+          curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/catalog-2026.12.18.2/catalog-manifest.json" -o /tmp/manifest100.json
+          sha256sum /tmp/manifest100.json chain/seq100/catalog-manifest.json
+          cmp /tmp/manifest100.json chain/seq100/catalog-manifest.json && echo "seq100 manifest fetch byte-identical"

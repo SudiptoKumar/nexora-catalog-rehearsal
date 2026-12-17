@@ -1,0 +1,223 @@
+# Stage 6F.4 - installed removal-bearing catalog activation rig.
+#
+# Builds the pinned app commit with overlay_catalog.py (slot-2
+# rehearsal catalog key + this repo as catalog pointer/asset source;
+# production slot-1 key byte-identical, asserted), installs it on a
+# disposable Windows runner, and runs rig-catalog.ps1 against the
+# genuine signed chain published by publish-chain.yml:
+#   bundled seq3 -> seq4 staged/activated -> seq100 removal-bearing
+#   staged (removal-required) -> decline (Cancel + Discard, active
+#   unchanged) -> approve -> atomic commit -> restart seq100 active
+#   -> rollback seq4 -> re-stage removal chain.
+# Manual dispatch only. The pointer is reset to seq4 afterwards
+# (always) so re-runs start from phase A.
+name: Stage 6F.4 catalog removal rig
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_sha:
+        description: 'Exact parkerlovealex/NEXORA-Browser commit to build'
+        required: true
+        default: '2d486bfd5a5c627fe4f9e54c0e52173b70c421c8'
+        type: string
+      build_only:
+        description: 'Build + overlay assertions only, skip the installed rig'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stage6f4-catalog-rig
+  cancel-in-progress: false
+
+env:
+  APP_REPO: parkerlovealex/NEXORA-Browser
+
+jobs:
+  build:
+    name: build overlay app (windows)
+    runs-on: windows-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout test repo (overlay, chain, rig)
+        uses: actions/checkout@v4
+        with:
+          path: rehearsal
+
+      - name: Checkout app repo at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.APP_REPO }}
+          ref: ${{ inputs.app_sha }}
+          path: app
+
+      - name: Verify checked-out app commit
+        shell: bash
+        working-directory: app
+        env:
+          EXPECTED_SHA: ${{ inputs.app_sha }}
+        run: |
+          if ! [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::app_sha is not a 40-character lowercase hex SHA"; exit 1
+          fi
+          actual=$(git rev-parse HEAD)
+          echo "checked out: $actual"
+          [ "$actual" = "$EXPECTED_SHA" ] || { echo "::error::checkout is not the pinned commit"; exit 1; }
+
+      - name: Overlay catalog rehearsal trust (isolation asserted)
+        shell: bash
+        run: python rehearsal/overlay_catalog.py --app app
+
+      - name: Show overlay diff (exactly the asserted surfaces)
+        shell: bash
+        working-directory: app
+        run: git diff --stat && git diff -- src/entities/catalog/model/catalogKeys.ts src-tauri/tauri.conf.json
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            app/ui-kit/package-lock.json
+
+      - name: Set up Rust (stable, x86_64-pc-windows-msvc)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo registry + build target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            app/src-tauri/target
+          key: catalog-rig-win-x64-cargo-${{ hashFiles('app/src-tauri/Cargo.lock') }}
+          restore-keys: |
+            catalog-rig-win-x64-cargo-
+
+      - name: npm ci
+        working-directory: app
+        run: npm ci
+
+      - name: Verify catalog integrity (source) + build frontend
+        shell: bash
+        working-directory: app
+        run: |
+          node scripts/verify-catalog-integrity.mjs public/catalog
+          npm run build
+          node scripts/verify-catalog-integrity.mjs dist/catalog
+
+      - name: Verify rehearsal chain with the app verifier
+        shell: bash
+        run: node rehearsal/verify_chain.mjs "$GITHUB_WORKSPACE/app" "$GITHUB_WORKSPACE/rehearsal/chain"
+
+      # createUpdaterArtifacts is overlaid to false, so no Tauri
+      # updater signing key is needed (or present) in this repo.
+      - name: Build Tauri NSIS bundle
+        shell: bash
+        working-directory: app
+        run: |
+          rm -rf "src-tauri/target/x86_64-pc-windows-msvc/release/bundle"
+          npx tauri build --target x86_64-pc-windows-msvc --bundles nsis
+
+      - name: Collect installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="app/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis"
+          ls -la "$bundle"
+          mapfile -t setups < <(find "$bundle" -maxdepth 1 -name '*-setup.exe')
+          [ "${#setups[@]}" -eq 1 ] || { echo "::error::expected exactly one NSIS setup exe"; exit 1; }
+          mkdir -p out && cp "${setups[0]}" out/
+          (cd out && sha256sum -- * | tee SHA256SUMS.txt)
+          echo "app_sha=${{ inputs.app_sha }}" > out/BUILD-INFO.txt
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-rig-installer
+          path: out
+          if-no-files-found: error
+
+  rig:
+    name: installed removal rig (windows)
+    needs: build
+    if: ${{ !inputs.build_only }}
+    runs-on: windows-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout test repo (rig + chain)
+        uses: actions/checkout@v4
+        with:
+          path: rehearsal
+
+      - name: Download installer artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: catalog-rig-installer
+          path: installer
+
+      - name: Run catalog removal rig
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $setup = Get-ChildItem 'installer/*-setup.exe' | Select-Object -First 1
+          if (-not $setup) { Write-Host '::error::setup exe not found'; exit 1 }
+          Write-Host "installer: $($setup.FullName)"
+          & pwsh -NoProfile -File rehearsal/rig-catalog.ps1 -SetupExe $setup.FullName `
+            -EvidenceDir (Join-Path $env:RUNNER_TEMP 'catalog-rig-evidence') `
+            -ChainDir (Join-Path $PWD 'rehearsal/chain')
+          exit $LASTEXITCODE
+
+      - name: Upload rig evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-rig-evidence
+          path: ${{ runner.temp }}/catalog-rig-evidence
+          if-no-files-found: warn
+
+      - name: Reset pointer to seq4 phase A
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, subprocess
+          repo = os.environ["GITHUB_REPOSITORY"]
+          want = open("rehearsal/chain/pointer-seq4.json", "rb").read()
+          cur = json.loads(subprocess.check_output(
+              ["gh", "api", f"repos/{repo}/contents/catalog-latest.json?ref=catalog-pointer"], text=True))
+          if base64.b64decode(cur["content"]) == want:
+              print("pointer already seq4")
+          else:
+              subprocess.check_call(
+                  ["gh", "api", "-X", "PUT", f"repos/{repo}/contents/catalog-latest.json",
+                   "-f", "message=pointer reset: seq4 phase A (6F.4 rig)",
+                   "-f", "branch=catalog-pointer",
+                   "-f", "content=" + base64.b64encode(want).decode(),
+                   "-f", "sha=" + cur["sha"]], stdout=subprocess.DEVNULL)
+              print("pointer reset to seq4")
+          PY
+
+      - name: Uninstall the test install
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Process 'nexora-browser' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep 2
+          $uninstaller = Join-Path $env:LOCALAPPDATA 'NEXORA Browser\uninstall.exe'
+          if (Test-Path $uninstaller) {
+            Start-Process $uninstaller -ArgumentList '/S' -Wait | Out-Null
+            Start-Sleep 3
+            Write-Host 'test install removed'
+          }

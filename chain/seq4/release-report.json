@@ -1,0 +1,15 @@
+{
+  "breakingChanges": null,
+  "diff": {
+    "addedDevices": [],
+    "addedTemplates": [],
+    "removedBrowserVersions": [],
+    "removedDevices": [],
+    "removedTemplates": []
+  },
+  "predecessorReleaseId": "2026.11.28.3",
+  "predecessorSequence": 3,
+  "releaseId": "2026.12.18.1",
+  "releaseSequence": 4,
+  "releaseType": "ordinary"
+}

@@ -1,0 +1,1 @@
+{"key_id":"nexora-catalog-rehearsal-1","algorithm":"ed25519","signature":"H+27o82j9ACbtQZkWoRcejpcAkquCCckLW8wQjwAI83mTdjrUSRfoP0LTCfal874QyAhocO+ZrwlJxhofvvABw=="}
