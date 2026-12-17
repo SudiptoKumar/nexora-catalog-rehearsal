@@ -102,10 +102,21 @@ catalogKeys.ts `3e780e04…`, catalogPointer.ts `13dbe869…`,
 catalog_store.rs `75b5587a…`. No production release/pointer/key
 movement; test manifests verify as untrusted under production slots.
 
+## Build dry-run
+
+`catalog-rig.yml` build_only run **50177468481 SUCCESS** (pinned
+2d486bfd…, ~28 min): overlay assertions, catalog integrity,
+frontend build, chain verify with app verifier, NSIS bundle,
+installer artifact `catalog-rig-installer` 17,750,147 B
+sha256 `4b478f78…`. Two CI-only defects found+fixed on the way
+(Windows ESM path in verify script; CRLF checkout of chain assets
+→ `.gitattributes chain/** -text`; verify script now constructs
+the production slot table explicitly since CI checkout is overlaid).
+
 ## NOT VERIFIED / blockers
 
 - Installed rig not yet run end-to-end (parent runs after C1–C3
-  merge; build-only dry-run dispatched separately — see report).
+  merge, dispatch `catalog-rig.yml` with build_only=false).
 - Rig UI text assumptions are the en i18n strings at the pinned
   commit; first real run may need label/timing adjustments
   (screenshots + UIA dumps are captured on failure).
