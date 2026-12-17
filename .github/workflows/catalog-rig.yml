@@ -19,7 +19,7 @@ on:
       app_sha:
         description: 'Exact parkerlovealex/NEXORA-Browser commit to build'
         required: true
-        default: '2d486bfd5a5c627fe4f9e54c0e52173b70c421c8'
+        default: '8177313c87a81aa048ddadfad8df69aa125a0dc8'
         type: string
       build_only:
         description: 'Build + overlay assertions only, skip the installed rig'
