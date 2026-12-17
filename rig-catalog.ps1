@@ -37,10 +37,17 @@
 param(
   [Parameter(Mandatory = $true)][string]$SetupExe,
   [string]$EvidenceDir = (Join-Path $env:RUNNER_TEMP 'catalog-rehearsal-evidence'),
-  [string]$AppVersion = '2.3.0',
+  [string]$AppVersion = '',
   [string]$ChainDir = (Join-Path $PSScriptRoot 'chain'),
   [string]$TestRepo = 'SudiptoKumar/nexora-catalog-rehearsal'
 )
+# App version is derived from the installer filename (the pinned
+# commit's own version, e.g. 2.2.0 pre-bump) and still asserted
+# against installed FileVersion + health endpoint below.
+if (-not $AppVersion) {
+  if ((Split-Path $SetupExe -Leaf) -match '_(\d+\.\d+\.\d+)_') { $AppVersion = $Matches[1] }
+  else { throw "cannot derive app version from installer name: $SetupExe" }
+}
 $ErrorActionPreference = 'Stop'
 $ev = $EvidenceDir
 New-Item -ItemType Directory -Force $ev | Out-Null
