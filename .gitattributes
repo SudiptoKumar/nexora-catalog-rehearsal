@@ -1,0 +1,2 @@
+# Signed catalog assets must stay byte-identical on every checkout (no CRLF conversion).
+chain/** -text
