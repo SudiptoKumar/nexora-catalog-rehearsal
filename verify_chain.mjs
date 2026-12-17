@@ -12,10 +12,12 @@ import { homedir } from "node:os";
 const app = process.argv[2] ?? join(homedir(), "workspace/nexora-browser/v2.3.0-stage6/f64");
 const chain = process.argv[3] ?? join(import.meta.dirname, "chain");
 const model = join(app, "src/entities/catalog/model");
-const { verifySignedCatalogManifest } = await import(join(model, "catalogVerify.ts"));
-const { validateCatalogSnapshot } = await import(join(model, "catalogLoader.ts"));
-const { parseCatalogPointer, pointerManifestPrecheck } = await import(join(model, "catalogPointer.ts"));
-const { CATALOG_PUBLIC_KEY_SLOTS } = await import(join(model, "catalogKeys.ts"));
+const { pathToFileURL } = await import("node:url");
+const imp = (f) => import(pathToFileURL(join(model, f)).href);
+const { verifySignedCatalogManifest } = await imp("catalogVerify.ts");
+const { validateCatalogSnapshot } = await imp("catalogLoader.ts");
+const { parseCatalogPointer, pointerManifestPrecheck } = await imp("catalogPointer.ts");
+const { CATALOG_PUBLIC_KEY_SLOTS } = await imp("catalogKeys.ts");
 import { createHash } from "node:crypto";
 
 // Public key only (safe to embed; matches overlay_catalog.py).
