@@ -1,12 +1,31 @@
-# nexora-catalog-rehearsal — Stage 6F.4 test catalog trust
+<div align="center">
 
-**TEST ONLY.** This repository holds the rehearsal catalog signing
-trust for NEXORA Browser Stage 6F.4 (installed removal-bearing
-catalog activation), authorized by Karn on 2026-12-18. Nothing here
-is production: production builds trust only slot 1
-(`nexora-catalog-1`) and the production pointer in
-`parkerlovealex/NEXORA`; they reject everything signed here as an
-untrusted key id (verified locally with the app's own verifier).
+<img src=".github/assets/logo.svg" alt="NEXORA Catalog Rehearsal logo" width="112" height="112" />
+
+# NEXORA Catalog Rehearsal
+
+**TEST ONLY — rehearsal catalog trust for Stage 6F.4.**
+
+Holds the rehearsal signing trust for installed removal-bearing catalog activation. Nothing here is production; production builds reject everything signed here.
+
+[![Live](https://img.shields.io/badge/Live-GitHub-111111?style=for-the-badge&logo=vercel&logoColor=white)](https://github.com/SudiptoKumar/nexora-catalog-rehearsal)
+[![TEST%20ONLY](https://img.shields.io/badge/TEST%20ONLY-111111?style=for-the-badge)](#tech-stack)
+
+**[Open NEXORA Catalog Rehearsal](https://github.com/SudiptoKumar/nexora-catalog-rehearsal)**
+
+</div>
+
+## Screenshots
+
+<div align="center">
+
+<img src=".github/assets/screenshot-desktop.png" alt="NEXORA Catalog Rehearsal desktop screenshot" width="820" />
+
+| Phone |
+| :---: |
+| <img src=".github/assets/screenshot-phone.png" alt="NEXORA Catalog Rehearsal phone screenshot" width="300" /> |
+
+</div>
 
 ## Chain
 
@@ -52,3 +71,42 @@ catalog string survives or test trust leaks to another surface.
   (Cancel + Discard, active unchanged), approve → atomic commit →
   restart seq100 active, rollback → seq4, re-stage removal chain.
   `build_only: true` dry-runs the build half.
+
+## Privacy and safety
+
+- Test/diagnostic scope only; no production data.
+- Secrets live in GitHub Actions secrets, never in the repository.
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Status | TEST ONLY, not production |
+| Signing | Ed25519 rehearsal key |
+| CI | GitHub Actions publish and rig workflows |
+
+## Author
+
+**Sudipto Kumar (Karn)**
+
+[Portfolio](https://sudiptokumar.vercel.app) · [GitHub](https://github.com/SudiptoKumar) · [LinkedIn](https://www.linkedin.com/in/sudipto-kumar) · [Support](https://buymeacoffee.com/sudiptokumar)
+
+## Features
+
+| Feature | What it does |
+| --- | --- |
+| Chain | Seq 4 ordinary and seq 100 removal-bearing catalog releases |
+| Signing | Rehearsal-only Ed25519 key, private key only in Actions secret |
+| Verification | verify_chain.mjs re-verifies with the app's own verifier |
+| Overlay | Applied only to disposable CI checkouts, never the app repo |
+
+## How it works
+
+See the detailed notes below — this repository is a test/diagnostic aid for NEXORA, not a public product.
+
+## Project structure
+
+```text
+.github/   Workflows and README assets
+README.md  This file
+```
