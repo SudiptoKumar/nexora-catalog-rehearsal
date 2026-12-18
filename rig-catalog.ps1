@@ -372,6 +372,20 @@ function Dismiss-WhatsNew {
     Start-Sleep 2
   }
 }
+function Dismiss-Tips {
+  # Settings tips popover ("Don't show tips") overlays the page on
+  # first Settings visits; dismiss it so screenshots/clicks are clean.
+  $root = Get-Root
+  if (-not $root) { return }
+  foreach ($el in (All-Elements $root)) {
+    try {
+      if ($el.Current.Name -like 'Don*t show tips' -and $el.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button) {
+        if (Invoke-Element $el) { Note 'settings tips dismissed'; Start-Sleep 2 }
+        return
+      }
+    } catch {}
+  }
+}
 function Open-UpdatesCard($label) {
   if (-not (Activate-App)) { Fail "${label}: could not activate the app window" }
   Dismiss-WhatsNew
@@ -379,6 +393,7 @@ function Open-UpdatesCard($label) {
   Click-Button 'Updates' 90 | Out-Null
   $el = Wait-Element 'Update status' 90
   if (-not $el) { Dump-Tree "uia-updates-open-fail-$label.txt"; Save-Shot "fail-updates-open-$label.png"; Fail "${label}: Updates card did not open" }
+  Dismiss-Tips
   Note "${label}: Settings -> Updates open"
 }
 function Refresh-UpdatesCard {
@@ -440,8 +455,9 @@ function Wait-CatalogStatus($texts, $label, $timeoutSec) {
   while ((Get-Date) -lt $deadline) {
     foreach ($t in $texts) { if (Test-TextPresent $t) { Note "${label}: status present: $t"; return $t } }
     if (((Get-Date) - $lastClick).TotalSeconds -gt 45) {
+      Dismiss-Tips
       if (Test-TextPresent 'Device catalog') {
-        try { Click-ButtonAfterText 'Device catalog' 'Check now' 20 | Out-Null; Note "${label}: clicked catalog Check now" } catch { Note "${label}: Check now click failed: $($_.Exception.Message)" }
+        try { Click-ButtonAfterText 'Device catalog' 'Check for catalog updates' 20 | Out-Null; Note "${label}: clicked catalog Check now" } catch { Note "${label}: Check now click failed: $($_.Exception.Message)" }
       }
       $lastClick = Get-Date
     }
