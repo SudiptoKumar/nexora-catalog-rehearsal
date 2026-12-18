@@ -25,6 +25,7 @@ Holds the rehearsal signing trust for installed removal-bearing catalog activati
 | :---: |
 | <img src=".github/assets/screenshot-phone.png" alt="NEXORA Catalog Rehearsal phone screenshot" width="300" /> |
 
+
 </div>
 
 ## Chain
@@ -32,10 +33,9 @@ Holds the rehearsal signing trust for installed removal-bearing catalog activati
 Built from the real bundled seq-3 catalog artifacts with the
 production publisher's logic (`build_chain.py`):
 
-| Release | Sequence | Type | Notes |
-|---|---|---|---|
-| `catalog-2026.12.18.1` | 4 | ordinary | bundled artifacts, identity re-issued |
-| `catalog-2026.12.18.2` | 100 | removal-bearing | removes `redmi-14c`, `messenger-android-appua-kt-v1`, `opera-136` (authenticated `breakingChanges` in the signed manifest) |
+- **`catalog-2026.12.18.1`** — 4 · ordinary · bundled artifacts, identity re-issued
+- **`catalog-2026.12.18.2`** — 100 · removal-bearing · removes `redmi-14c`, `messenger-android-appua-kt-v1`, `opera-136` (authenticated `breakingChanges` in the signed manifest)
+
 
 Signed with the rehearsal-only Ed25519 key
 `nexora-catalog-rehearsal-1`
@@ -79,11 +79,10 @@ catalog string survives or test trust leaks to another surface.
 
 ## Tech stack
 
-| Layer | Technology |
-| --- | --- |
-| Status | TEST ONLY, not production |
-| Signing | Ed25519 rehearsal key |
-| CI | GitHub Actions publish and rig workflows |
+- **Status** — TEST ONLY, not production
+- **Signing** — Ed25519 rehearsal key
+- **CI** — GitHub Actions publish and rig workflows
+
 
 ## Author
 
@@ -93,12 +92,11 @@ catalog string survives or test trust leaks to another surface.
 
 ## Features
 
-| Feature | What it does |
-| --- | --- |
-| Chain | Seq 4 ordinary and seq 100 removal-bearing catalog releases |
-| Signing | Rehearsal-only Ed25519 key, private key only in Actions secret |
-| Verification | verify_chain.mjs re-verifies with the app's own verifier |
-| Overlay | Applied only to disposable CI checkouts, never the app repo |
+- **Chain** — Seq 4 ordinary and seq 100 removal-bearing catalog releases
+- **Signing** — Rehearsal-only Ed25519 key, private key only in Actions secret
+- **Verification** — verify_chain.mjs re-verifies with the app's own verifier
+- **Overlay** — Applied only to disposable CI checkouts, never the app repo
+
 
 ## How it works
 
