@@ -1,19 +1,13 @@
 {
-  "catalogReleaseId": "2026.12.18.2",
-  "history": [
-    {
-      "catalogReleaseId": "2026.12.18.1",
-      "releaseSequence": 4,
-      "releaseTag": "catalog-2026.12.18.1"
-    }
-  ],
+  "catalogReleaseId": "2026.12.18.1",
+  "history": [],
   "manifest": {
     "file": "catalog-manifest.json",
-    "sha256": "5c3175e6f4245b3156e5f34f8898472446a3122312a389de823e951454f205e6",
-    "sizeBytes": 1126
+    "sha256": "b9ff54339704690b1848880fc7b59df70133a760e6fcca1a83370aa1604b9b1a",
+    "sizeBytes": 974
   },
   "publishedAt": "2026-12-18T00:00:00Z",
-  "releaseSequence": 100,
-  "releaseTag": "catalog-2026.12.18.2",
+  "releaseSequence": 4,
+  "releaseTag": "catalog-2026.12.18.1",
   "schemaVersion": 1
 }
